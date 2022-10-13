@@ -8,7 +8,7 @@ The goal of this project is to give these labs the ability to simulate various i
 
 . Particular use cases within
 
-** For Serial Devices only, there's also a method that initializes a python object representing the device that has some logic specific to simulated devices. This is fortunately not necessary in the GPIB case because the logic takes place at a lower level, in a [pyvisa](https://pyvisa.readthedocs.io/en/1.12.0/index.html) backend that wraps the NI-VISA driver c code in python (much like the default pyvisa backend) while also providing simulation logic based on the address of the instrument one opens a connection to.
+** For Serial Devices only, there's also a method that initializes a python object representing the device that has some logic specific to simulated devices. This is fortunately not necessary in the GPIB case because the logic takes place at a lower level, in a [pyvisa backend](https://pyvisa.readthedocs.io/en/1.12.0/advanced/backends.html) that wraps the NI-VISA driver c code in python (much like the default pyvisa backend) while also providing simulation logic based on the address of the instrument one opens a connection to.
 
 
 
