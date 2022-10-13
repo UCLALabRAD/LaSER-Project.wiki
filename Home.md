@@ -10,7 +10,7 @@ There are two main servers in the EGGS-Campbell repository that communicate with
 
 When one adds a device to a bus, they create a fake port also, so one can create an unlimited number of devices with different states. Simulated devices survive and maintain their state even when if the node they are logically connected goes down (since they all live in the global HardwareSimulatedServer). A device can also be added to a fake port on a fake bus by communicating directly with the HardwareSimulatingServer instead of doing so through a Bus Server.
 
-Using LabRAD's signaling feature, a change in a state to one device can affect the state of another device, no matter if either or both of those devices is simulated. This is done by user-specified "SimulatedConnections" between devices, which act like consistency checks. 
+Using LabRAD's signaling feature, a change in a state to one device can automatically affect the state of another device, no matter if either or both of those devices is simulated. This is done by user-specified "SimulatedConnections" between devices where the user can state how a value of some attribute in one device should be consistent in some fashion with a value of some attribute in another device.
 
 Potential use cases:
 * Finding bugs in experiment scripts without needing actual devices plugged in
