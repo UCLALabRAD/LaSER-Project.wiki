@@ -16,6 +16,13 @@ Potential use cases:
 * Running an experiment where one only has a subset of the devices needed at the current moment (especially when onboarding multiple new students so they can all conduct the same experiment simultaneously).
 * Testing out a device before buying it
 
+# Important Resources
+pylabrad
+EGGS-Campbell
+pyvisa
+pyserial
+
+
 
 
 
