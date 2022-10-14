@@ -1,5 +1,3 @@
-### LaSER-Project Wiki
-
 Welcome to the wiki for LaSER-Project. The brilliant minds at UCLA Physics' Hudson and Cambpell Labs use [LabRAD](https://github.com/labrad)  as their platform of choice for experimental control. Generally speaking, LabRAD provides a platform to allow one to easily break complex software into smaller, simpler modules that can communicate with each other over a network using a server/client protocol based on procedure-calling.
 
 [pylabrad](https://github.com/labrad/pylabrad) is a package designed to provide a Python wrapper over the core LabRAD system, which was written in Scala. EGGS-Campbell, the experimental control software repository used by both the Hudson and Campbell labs, is built on top of pylabrad and implements several servers related to scheduling and running experiments, which not only write commands to various instruments, but also measure and record the data they acquire.
