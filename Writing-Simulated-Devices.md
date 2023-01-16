@@ -8,11 +8,15 @@ Based on the connection type (Serial vs GPIB) either the SimulatedSerialInstrume
 
 # Writing a Generic Instrument Class
 1. Look at the interface for the type of device one is writing (SimulatedGPIBDeviceInterface or SimulatedSerialDeviceInterface). Some properties of the interface already have values and some functions are already written. This interface should be copied into the generic class as is (to help those who will subclass this generic device in the future), except that the _set_default_settings_ function must be extended. 
-2. _set_default_settings_ is used to initialize object variables with starting values. Object variables the user initializes here represent properties that will change based on commands sent to the device and they collectively represent its state.  set_default_settings will automatically be called when a device is added and, in the GPIB case, when the universal reset command “*RST?” is sent to it. Some default values will be the same across all models of instruments of that type, and these can just be hardcoded in. \
+2. _set_default_settings_ is used to initialize object variables with starting values. Object variables the user initializes here represent properties that will change based on commands sent to the device and they collectively represent its state.  set_default_settings will automatically be called when a device is added and, in the GPIB case, when the universal reset command “*RST?” is sent to it. Some default values will be the same across all models of instruments of that type, and these can just be hardcoded in. 
 
-2. However, the default values for some properties are specific to device models- these should be written as class variables set to None and the properties should be set to these variables in set_default_settings.Valid ranges for properties should also be written as class variables set to None (as should any other property whose value is specific to a device model and will never change when commands are sent to the device). 
+2. However, the default values for some properties are specific to device models- these should be written as class variables set to None and the properties should be set to these variables in set_default_settings. Valid ranges for properties should also be written as class variables set to None (as should any other property whose value is specific to a device model and will never change when commands are sent to the device). 
+3. Subclass OutputSignal, and in doing so extend initialize_signal_properties and implement calculate_signal
 
 3. The next step is to write the different functions to handle all the valid commands one thinks will be sent to the device during an experiment, using these class and object variables (however, if one simply wants the device to do nothing when receiving some command and not throw an error, no handler needs to be written for that command). Inside the body of the function, one should start by checking that the type of each argument is as expected (as all arguments will be passed to the functions as strings), and that each argument is within the required range. Fortunately, all the user must do is call a provided helper function _enforce_type_and_range_ to do so, giving the function the expected type and legal range. 
+
+4. Although many types of errors are covered in the SimulatedInstrumentError class’ internal dictionary, device classes may have their own specific types of errors that users may want to write. All one must do in this case is create a class extending SimulatedInstrumentError and give it just one class property called _user_defined_errors_. This property must be a dictionary in the same format as the base SimulatedInstrumentError’s error dictionary, and each key-value entry will simply be added to the base class’ error dictionary (so keys should not conflict). Then, this more specific error type should be raised in the generic device’s functions.
+
 
 
 # Writing a Specific Instrument Class
@@ -25,6 +29,9 @@ Based on the connection type (Serial vs GPIB) either the SimulatedSerialInstrume
 
 
 
+
+
+Of course, there may be in-between cases where there’s already a generic class for the device but it doesn’t have all the pre-written functionality the user desires. In this case the specific-device-writer should extend the set_default_settings method to initialize any new object properties, and then override functions from the base class or write new ones to get the desired functionality before writing the command dict.
 
 # Simulated Instrument Library
 Piezo Boxes
